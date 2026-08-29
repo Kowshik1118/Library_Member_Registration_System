@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Member Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">📚 Library System</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#register">Register</a>
+        <a href="#members">Members</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div>
+        <h1>Library Member Registration System</h1>
+        <p>Register and manage library members easily.</p>
+        <a href="#register" class="btn">Register Member</a>
+    </div>
+</section>
+
+<section class="dashboard">
+    <div class="card">
+        <h3>Total Members</h3>
+        <p id="totalMembers">0</p>
+    </div>
+    <div class="card">
+        <h3>Students</h3>
+        <p id="studentMembers">0</p>
+    </div>
+    <div class="card">
+        <h3>Faculty</h3>
+        <p id="facultyMembers">0</p>
+    </div>
+</section>
+
+<section id="register" class="section">
+    <h2 id="formTitle">Register New Member</h2>
+
+    <form id="memberForm">
+        <input type="hidden" id="memberId">
+
+        <div class="form-grid">
+            <div>
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter full name" required>
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter email" required>
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter phone number" required>
+            </div>
+
+            <div>
+                <label>Membership Type</label>
+                <select id="membershipType" required>
+                    <option value="">Select type</option>
+                    <option value="Student">Student</option>
+                    <option value="Faculty">Faculty</option>
+                    <option value="General">General</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <label>Address</label>
+                <textarea id="address" placeholder="Enter address" required></textarea>
+            </div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Register Member</button>
+        <button type="button" class="cancel-btn" id="cancelBtn" onclick="cancelEdit()">Cancel</button>
+        <p id="message"></p>
+    </form>
+</section>
+
+<section id="members" class="section">
+    <h2>Registered Members</h2>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Search by name, ID, email or phone..."
+    >
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Member ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Type</th>
+                    <th>Registered Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="memberTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Library Member Registration System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
